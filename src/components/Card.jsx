@@ -12,7 +12,7 @@ const Card = (props) => {
     return (
         <div className='card'>
             <h3>{name}</h3>
-            <p>{showmore?info:info.slice(0,200)} <a style={{color:"blue",textDecoration:"underline"}} onClick={handleClick}>Show more</a></p>
+            <p>{showmore?info:info.slice(0,200)} <a style={{color:"blue",textDecoration:"underline"}} onClick={handleClick}>{showmore ? "See less" : "Show more"}</a></p>
             <img src={image}></img>
             <p>{price}</p>
             <button onClick={handleRemove}>Remove</button>

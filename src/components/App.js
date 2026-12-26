@@ -26,14 +26,27 @@ const App = () => {
   if (loading) return <h2>Loading...</h2>
   if (error) return <h2>{error}</h2>
 
+  if (data.length === 0) {
+    return (
+        <main id="main">
+            <h2>No more tours</h2>
+            <button className="btn" onClick={fetchData}>
+                Refresh
+            </button>
+        </main>
+    );
+}
+
   return (
-    <main id="main">
-      {
-        data.map((ele) => (
-          <Card key={ele.id} data={ele} removecard={removecard} />
-        ))
-      }
-    </main>
+    <div>
+      <main id="main">
+        {
+          data.map((ele) => (
+            <Card key={ele.id} data={ele} removecard={removecard} />
+          ))
+        }
+      </main>
+    </div>
   )
 }
 export default App;
