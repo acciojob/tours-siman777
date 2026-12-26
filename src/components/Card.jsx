@@ -10,7 +10,7 @@ const Card = (props) => {
         setShowmore(prev=>!prev);
     }
     return (
-        <div className='card'>
+        <div className="card single-tour">
             <h3>{name}</h3>
             <p className="tour-info">{showmore?info:info.slice(0,200)} <a style={{color:"blue",textDecoration:"underline"}} onClick={handleClick}>{showmore ? "See less" : "Show more"}</a></p>
             <img src={image}></img>
