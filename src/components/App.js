@@ -7,7 +7,7 @@ const App = () => {
 
     if(loading) return <h2>Loading...</h2>
     if(error) return <h2>{error}</h2>
-    
+    console.log({data})
     return(
       <main id="main">
 

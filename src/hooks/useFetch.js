@@ -8,7 +8,7 @@ const useFectch = (url) => {
     async function fetchData() {
         try {
             const res = await fetch(url);
-            if (!res.ok) return new Error("data not fetched sucessfully");
+            if (!res.ok) throw new Error("data not fetched sucessfully");
             const result = await res.json();
             setData(result);
         } catch (err) {
@@ -16,13 +16,14 @@ const useFectch = (url) => {
         } finally {
             setLoading(false);
         }
-
-        useEffect(()=>{
-            fetchData();
-        },[url])
-
-        return {data,setData,loading,error,fetchData};
     }
+
+
+    useEffect(() => {
+        fetchData();
+    }, [url])
+
+    return { data, setData, loading, error, fetchData };
 
 }
 
