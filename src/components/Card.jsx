@@ -1,0 +1,23 @@
+import React, { useState } from 'react'
+import './Card.css'
+const Card = (props) => {
+    const {id,name,info,image,price}=props.data;
+    const [showmore,setShowmore]=useState(false);
+    function handleRemove(){
+        props.removecard(id);
+    }
+    function handleClick(){
+        setShowmore(prev=>!prev);
+    }
+    return (
+        <div className='card'>
+            <h3>{name}</h3>
+            <p>{showmore?info:info.slice(0,200)} <a style={{color:"blue",textDecoration:"underline"}} onClick={handleClick}>Show more</a></p>
+            <img src={image}></img>
+            <p>{price}</p>
+            <button onClick={handleRemove}>Remove</button>
+        </div>
+    )
+}
+
+export default Card
